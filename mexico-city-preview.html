@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mexico City — What Do We Want To Do?</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #faf7f2; color: #1a1a2e; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 20px; }
+  h1 { text-align: center; font-size: 1.85rem; font-weight: 700; margin-bottom: 4px; }
+  .sub { text-align: center; color: #777; font-size: 0.875rem; margin-bottom: 4px; }
+  .sub2 { text-align: center; color: #999; font-size: 0.75rem; margin-bottom: 16px; }
+  .timeline { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .pill { padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+  .instructions { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; font-size: 0.875rem; color: #555; }
+  .instructions strong { color: #333; }
+  .cat-header { font-size: 1.05rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; margin-bottom: 10px; }
+  .cat-group { margin-bottom: 24px; }
+  .card { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 14px 16px; margin-bottom: 8px; transition: box-shadow 0.15s; }
+  .card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .card-info { flex: 1; min-width: 260px; }
+  .card-name { font-weight: 700; font-size: 0.95rem; }
+  .card-name a { color: #1a1a2e; text-decoration: none; border-bottom: 1px dashed #bbb; }
+  .card-name a:hover { color: #4338ca; border-color: #4338ca; }
+  .card-desc { font-size: 0.82rem; color: #666; margin: 2px 0 6px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 8px; font-weight: 600; }
+  .badge-date { background: #fef3c7; color: #92400e; }
+  .badge-book { background: #fee2e2; color: #991b1b; }
+  .voters { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+  .voter { text-align: center; }
+  .voter-label { font-size: 0.68rem; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.03em; }
+  .stars { display: flex; gap: 1px; }
+  .star { width: 28px; height: 28px; font-size: 18px; line-height: 28px; text-align: center; border: none; background: transparent; cursor: pointer; transition: transform 0.1s; color: #ddd; }
+  .star:hover { transform: scale(1.1); }
+  .star.active { /* set by JS */ }
+  .rankings { background: #fff; border: 2px solid #1a1a2e; border-radius: 12px; padding: 20px; margin-top: 32px; }
+  .rankings h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+  .rankings .empty { font-size: 0.875rem; color: #999; }
+  .rank-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.875rem; flex-wrap: wrap; gap: 4px; }
+  .rank-scores { display: flex; align-items: center; gap: 8px; }
+  .rank-voters { display: flex; gap: 8px; font-size: 0.75rem; }
+  .rank-total { font-weight: 700; font-size: 0.875rem; min-width: 45px; text-align: right; }
+  .export-btn { display: block; margin: 20px auto 0; padding: 10px 24px; background: #1a1a2e; color: #fff; border: none; border-radius: 8px; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: background 0.15s; }
+  .export-btn:hover { background: #2d2d5e; }
+  .footer { text-align: center; font-size: 10px; color: #ccc; margin-top: 24px; }
+  .preview-banner { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 10px 16px; margin-bottom: 16px; text-align: center; font-size: 0.8rem; color: #78350f; }
+</style>
+</head>
+<body>
+<main>
+  <div class="preview-banner"><strong>Preview mode</strong> — votes save locally only. The deployed version will sync across all devices.</div>
+  <h1>Mexico City</h1>
+  <p class="sub">What Do We Want To Do?</p>
+  <p class="sub2">March 6–21, 2026 · La Condesa</p>
+
+  <div class="timeline">
+    <span class="pill" style="background:#f3e8ff;color:#6b21a8">Leslie & Ed: Mar 6–21</span>
+    <span class="pill" style="background:#dbeafe;color:#1e40af">Gabriel: Mar 6–15</span>
+    <span class="pill" style="background:#fef3c7;color:#92400e">All Together: Mar 13–15</span>
+    <span class="pill" style="background:#dcfce7;color:#166534">Charlie: Mar 13–21</span>
+  </div>
+
+  <div class="instructions">
+    <strong>How this works:</strong> Rate each activity 1–5 stars based on interest. Click a star to rate, click the same star again to clear. Everyone's votes save automatically and sync live — refresh to see others' ratings.
+    <span id="save-status" style="color:#999;font-size:0.75rem;margin-left:8px;"></span>
+  </div>
+
+  <div id="app"></div>
+
+  <div class="rankings" id="rankings">
+    <h2>Rankings</h2>
+    <div id="rank-list"><p class="empty">Vote above to see rankings here.</p></div>
+  </div>
+
+  <button class="export-btn" id="export-btn">Copy Results to Clipboard</button>
+  <p class="footer">Fine Family · CDMX 2026</p>
+</main>
+
+<script>
+const categories = [
+  { key: "datespecific", label: "Date-Specific Events", color: "#92400e", bg: "#fef9c3" },
+  { key: "museums", label: "Museums", color: "#5b21b6", bg: "#ede9fe" },
+  { key: "sightseeing", label: "Sightseeing & Day Trips", color: "#0c4a6e", bg: "#e0f2fe" },
+  { key: "food", label: "Food & Markets", color: "#c2410c", bg: "#fff7ed" },
+  { key: "active", label: "Active & Outdoors", color: "#065f46", bg: "#ecfdf5" },
+  { key: "nightlife", label: "Nightlife & Entertainment", color: "#9d174d", bg: "#fdf2f8" },
+  { key: "shopping", label: "Shopping", color: "#0369a1", bg: "#f0f9ff" },
+];
+
+const voters = [
+  { key: "leslie", label: "Leslie", color: "#a855f7" },
+  { key: "ed", label: "Ed", color: "#ec4899" },
+  { key: "gabriel", label: "Gabriel", color: "#3b82f6" },
+  { key: "charlie", label: "Charlie", color: "#22c55e" },
+];
+
+const activities = [
+  { id: "vivelatino", name: "Vive Latino Festival", desc: "Massive music festival. Lenny Kravitz, Smashing Pumpkins, Moby, Cypress Hill, Cuco, Los Fabulosos Cadillacs & 50+ more acts.", category: "datespecific", date: "Sat Mar 14 – Sun Mar 15", bookAhead: true, url: "https://www.vivelatino.com.mx/lineup" },
+  { id: "equinox", name: "Spring Equinox at Teotihuacán", desc: "Annual spiritual ceremony at the pyramids. Thousands gather to charge energy at the Pyramid of the Sun. Once a year.", category: "datespecific", date: "Fri Mar 20", url: "https://www.exoticca.com/us/blog/events-in-mexico-in-march-2026-what-to-do-and-where/" },
+  { id: "bazarsabado", name: "El Bazar Sábado", desc: "Upscale art and craft market in the beautiful San Ángel neighborhood. Handmade goods, jewelry, textiles, art.", category: "datespecific", date: "Saturdays only: Mar 7, 14, or 21", url: "https://www.elbazaarsabado.mx/" },
+  { id: "monarchs", name: "Monarch Butterfly Sanctuaries", desc: "Day trip to Michoacán to see millions of monarchs at peak season, right before they fly to Canada. Sanctuaries close end of March.", category: "datespecific", date: "Any day (full day trip, ~4 hrs each way)", bookAhead: true, url: "https://www.exoticca.com/us/blog/events-in-mexico-in-march-2026-what-to-do-and-where/" },
+  { id: "ballet", name: "Ballet Folklórico de México", desc: "Traditional Mexican dance spectacular at the stunning Palacio de Bellas Artes.", category: "datespecific", date: "Wed & Sun only", bookAhead: true, url: "https://www.ticketmaster.com.mx/ballet-folklorico-de-mexico-boletos/artist/806169" },
+
+  { id: "soumaya", name: "Museo Soumaya", desc: "Free. Rodin sculptures, Dalí, European masters. The shimmering building in Polanco is iconic on its own.", category: "museums", url: "https://www.museosoumaya.org/" },
+  { id: "dolores", name: "Museo Dolores Olmedo", desc: "Largest private Rivera & Kahlo collection, in a beautiful hacienda with gardens full of peacocks and hairless Xolo dogs.", category: "museums", url: "https://museodoloresolmedo.org.mx/" },
+  { id: "chapultepec", name: "Chapultepec Castle", desc: "Hilltop castle with panoramic city views. One of the only royal castles in the Americas. National History Museum inside.", category: "museums", url: "https://mnh.inah.gob.mx/" },
+  { id: "antropologia", name: "Museo Nacional de Antropología", desc: "World-class anthropology museum. Aztec Sun Stone, Maya artifacts, the full sweep of Mesoamerican civilizations.", category: "museums", url: "https://mna.inah.gob.mx/" },
+  { id: "tamayo", name: "Museo Tamayo", desc: "Contemporary art in Chapultepec. Rotating international exhibitions in a striking brutalist building.", category: "museums", url: "https://www.museotamayo.org/en" },
+  { id: "bellasartes", name: "Palacio de Bellas Artes (murals)", desc: "Iconic art museum with massive murals by Diego Rivera, Siqueiros, and Orozco. Art Nouveau exterior, Art Deco interior.", category: "museums", url: "https://palacio.inba.gob.mx/" },
+
+  { id: "centro", name: "Centro Histórico & Zócalo", desc: "The massive main square, cathedral, Templo Mayor Aztec ruins, National Palace with Diego Rivera murals. Essential for first-timers.", category: "sightseeing" },
+  { id: "coyoacan", name: "Coyoacán", desc: "Charming colonial neighborhood. Plazas, churches, great food, market. Where Frida Kahlo and Trotsky lived.", category: "sightseeing" },
+  { id: "teotihuacan", name: "Teotihuacán Pyramids", desc: "Day trip to the Pyramids of the Sun and Moon. One of the most impressive archaeological sites in the Americas.", category: "sightseeing", url: "https://www.viator.com/Mexico-City-attractions/Teotihuacan/d628-a21513" },
+  { id: "puebla", name: "Puebla & Cholula day trip", desc: "Stunning colonial architecture, the Great Pyramid of Cholula, incredible food (mole poblano, cemitas, chiles en nogada), painted church interiors.", category: "sightseeing", date: "Full day trip, ~2 hrs each way", url: "https://www.viator.com/Mexico-City-tours/Day-Trips-to-Puebla/d628-a25069" },
+
+  { id: "foodtour", name: "Guided food tour", desc: "Walking tour through CDMX street food — tacos al pastor, tlacoyos, quesadillas, tamales, and more.", category: "food", bookAhead: true, url: "https://culinarybackstreets.com/food-tours/mexico-city" },
+  { id: "markets", name: "Market exploration", desc: "La Merced (massive, chaotic, authentic) and/or Coyoacán Market (smaller, more approachable). Eat your way through.", category: "food" },
+  { id: "cooking", name: "Cooking class", desc: "Hands-on Mexican cooking class. Options range from market-tour-then-cook to mole-focused to high-end chef-led sessions.", category: "food", bookAhead: true, url: "https://www.viator.com/Mexico-City-tours/Cooking-Classes/d628-g6-c13" },
+  { id: "cantinas", name: "Cantina crawl in Centro Histórico", desc: "Historic cantinas, some 100+ years old. Free botanas (snacks) with every round of drinks. A real CDMX tradition.", category: "food", url: "https://culturestraveled.com/mexico-city-cantinas/" },
+
+  { id: "xochimilco", name: "Xochimilco trajinera ride", desc: "Colorful boats through ancient Aztec canals. Bring speakers and drinks. Vendors float by with food and mariachi.", category: "active", url: "https://www.viator.com/Mexico-City-tours/Day-Trips/d628-g3" },
+  { id: "balloon", name: "Hot air balloon over Teotihuacán", desc: "Sunrise balloon ride floating over the pyramids. Champagne toast on landing. Can combine with a ground visit same day.", category: "active", bookAhead: true, url: "https://www.viator.com/tours/Mexico-City/Shared-Flight/d628-171986P1" },
+
+  { id: "lucha", name: "Lucha Libre", desc: "Mexican wrestling at Arena México or Arena Coliseo. Masks, drama, flying moves, crowd energy. Multiple nights available.", category: "nightlife", bookAhead: true, url: "https://cmll.com/cartelera/" },
+  { id: "clubs", name: "Nightlife & clubs", desc: "Roma/Condesa/Juárez club scene — Bar Oriente (electronic), Departamento (live music + DJs, rooftop), Loo Loo (house/techno).", category: "nightlife", url: "https://ra.co/guides/clubs-in-mexicocity" },
+  { id: "livemusic", name: "Live music venue", desc: "El Plaza Condesa, Foro Indie Rocks, and other venues host touring and local acts nightly. Check lineups closer to the trip.", category: "nightlife", url: "https://ra.co/clubs/165188" },
+
+  { id: "craftmarkets", name: "Craft markets", desc: "La Ciudadela and similar. Textiles, pottery, silver, alebrijes, folk art. Best for souvenirs and gifts.", category: "shopping" },
+  { id: "vintage", name: "Vintage clothing shopping", desc: "Curated secondhand and vintage shops in Roma — Goodbye Folk and others.", category: "shopping" },
+  { id: "design", name: "Mexican design & fashion", desc: "Designer boutiques in Roma — clothing, textiles, ceramics, homewares. Carla Fernández, Onora, Fábrica Social, Casa Bosques.", category: "shopping", url: "https://en.carlafernandez.com/" },
+];
+
+// Local storage votes for preview
+let votes = JSON.parse(localStorage.getItem('cdmx-votes') || '{}');
+
+function saveVotes() {
+  localStorage.setItem('cdmx-votes', JSON.stringify(votes));
+  document.getElementById('save-status').textContent = 'Saved ' + new Date().toLocaleTimeString();
+  renderRankings();
+}
+
+function setVote(activityId, voterKey, rating) {
+  if (!votes[activityId]) votes[activityId] = {};
+  if (votes[activityId][voterKey] === rating) {
+    votes[activityId][voterKey] = 0;
+  } else {
+    votes[activityId][voterKey] = rating;
+  }
+  saveVotes();
+  renderAll();
+}
+
+function renderStars(activityId, voter) {
+  const current = (votes[activityId] && votes[activityId][voter.key]) || 0;
+  let html = '<div class="stars">';
+  for (let i = 1; i <= 5; i++) {
+    const color = i <= current ? voter.color : '#ddd';
+    html += `<button class="star" style="color:${color}" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" onclick="setVote('${activityId}','${voter.key}',${i})">★</button>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderCard(a) {
+  const nameHtml = a.url
+    ? `<a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.name} ↗</a>`
+    : a.name;
+
+  let badges = '';
+  if (a.date) badges += `<span class="badge badge-date">${a.date}</span>`;
+  if (a.bookAhead) badges += `<span class="badge badge-book">Book ahead</span>`;
+
+  let voterHtml = '';
+  voters.forEach(v => {
+    voterHtml += `<div class="voter"><div class="voter-label" style="color:${v.color}">${v.label}</div>${renderStars(a.id, v)}</div>`;
+  });
+
+  return `<div class="card"><div class="card-inner"><div class="card-info"><div class="card-name">${nameHtml}</div><div class="card-desc">${a.desc}</div><div class="badges">${badges}</div></div><div class="voters">${voterHtml}</div></div></div>`;
+}
+
+function renderAll() {
+  const app = document.getElementById('app');
+  let html = '';
+  categories.forEach(cat => {
+    const items = activities.filter(a => a.category === cat.key);
+    if (!items.length) return;
+    html += `<div class="cat-group"><div class="cat-header" style="background:${cat.bg};color:${cat.color}">${cat.label}</div>`;
+    items.forEach(a => { html += renderCard(a); });
+    html += '</div>';
+  });
+  app.innerHTML = html;
+  renderRankings();
+}
+
+function renderRankings() {
+  const ranked = activities.map(a => {
+    const v = votes[a.id] || {};
+    const total = voters.reduce((sum, vt) => sum + (v[vt.key] || 0), 0);
+    return { ...a, votes: v, total };
+  }).filter(a => a.total > 0).sort((a, b) => b.total - a.total);
+
+  const el = document.getElementById('rank-list');
+  if (!ranked.length) {
+    el.innerHTML = '<p class="empty">Vote above to see rankings here.</p>';
+    return;
+  }
+  let html = '';
+  ranked.forEach((a, i) => {
+    let vScores = '';
+    voters.forEach(v => {
+      vScores += `<span style="color:${v.color}">${v.label[0]}:${a.votes[v.key] || 0}</span>`;
+    });
+    html += `<div class="rank-row"><span><strong>${i+1}.</strong> ${a.name}</span><div class="rank-scores"><div class="rank-voters">${vScores}</div><span class="rank-total">${a.total}/20</span></div></div>`;
+  });
+  el.innerHTML = html;
+}
+
+document.getElementById('export-btn').addEventListener('click', function() {
+  const ranked = activities.map(a => {
+    const v = votes[a.id] || {};
+    const total = voters.reduce((sum, vt) => sum + (v[vt.key] || 0), 0);
+    return { ...a, votes: v, total };
+  }).filter(a => a.total > 0).sort((a, b) => b.total - a.total);
+
+  let text = "MEXICO CITY TRIP — ACTIVITY RANKINGS\n=====================================\n\n";
+  if (!ranked.length) { text += "No votes yet!\n"; }
+  else {
+    ranked.forEach((a, i) => {
+      text += `${i+1}. ${a.name} (${a.total}/20)\n`;
+      voters.forEach(v => { text += `   ${v.label}: ${a.votes[v.key] || 0}/5\n`; });
+      if (a.date) text += `   Date: ${a.date}\n`;
+      if (a.url) text += `   Link: ${a.url}\n`;
+      text += "\n";
+    });
+  }
+  navigator.clipboard.writeText(text);
+  this.textContent = 'Copied!';
+  setTimeout(() => { this.textContent = 'Copy Results to Clipboard'; }, 2000);
+});
+
+renderAll();
+</script>
+</body>
+</html>
