@@ -230,12 +230,6 @@ export default function Home() {
         )}
       </div>
 
-      {/* March 14 note */}
-      <div className="bg-[#fff7ed] border-l-4 border-[#f59e0b] px-4 py-3 mb-5 rounded-r-lg text-sm text-[#78350f]">
-        <strong>Sat Mar 14:</strong> Special dinner night with everyone — venue
-        TBD. Working on Pujol, Quintonil, or an equally great backup.
-      </div>
-
       {/* Categories */}
       {categories.map((cat) => {
         const items = activities.filter((a) => a.category === cat.key);
@@ -297,12 +291,20 @@ export default function Home() {
         )}
       </div>
 
-      <button
-        onClick={exportResults}
-        className="block mx-auto mt-5 px-6 py-2.5 bg-[#1a1a2e] text-white rounded-lg font-semibold text-sm cursor-pointer hover:bg-[#2d2d5e] transition-colors"
-      >
-        {copied ? "Copied!" : "Copy Results to Clipboard"}
-      </button>
+      <div className="flex justify-center gap-3 mt-5">
+        <button
+          onClick={exportResults}
+          className="px-6 py-2.5 bg-[#1a1a2e] text-white rounded-lg font-semibold text-sm cursor-pointer hover:bg-[#2d2d5e] transition-colors"
+        >
+          {copied ? "Copied!" : "Copy Results to Clipboard"}
+        </button>
+        <a
+          href="/calendar"
+          className="px-6 py-2.5 bg-[#4338ca] text-white rounded-lg font-semibold text-sm hover:bg-[#3730a3] transition-colors inline-flex items-center"
+        >
+          Plan Calendar →
+        </a>
+      </div>
 
       <p className="text-center text-[10px] text-[#ccc] mt-6">
         Fine Family · CDMX 2026

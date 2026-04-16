@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+build/
+
+# env — secrets, never commit
+.env
+.env*.local
+
+# vercel
+.vercel
+
+# claude code workspace
+.claude/
+
+# os
+.DS_Store
+
+# local junk, not part of the app
+mexico-city-voting/
+calendar-preview.html
+mexico-city-preview.html
+restaurants-map.html
